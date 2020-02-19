@@ -1,0 +1,1 @@
+Welcome to the director wiki. Here you can find information about the internals of director.
