@@ -1,6 +1,6 @@
 ## C++
 
-If launching with ROS, just use `launch-prefix="gdb --args" as one of the node parameters.
+If launching with ROS, just use `launch-prefix="gdb --args"` as one of the node parameters.
 
 ## Python
 
