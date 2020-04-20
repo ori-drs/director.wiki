@@ -18,3 +18,6 @@ The other thread is the status thread, run from `worker_status` which continuous
 
 ## Multi Gait Executor
 
+The executor handles requests from the scheduler. The controller strings specified in the `Task` objects are used to select a controller with which the task is executed.
+
+The pose for the goal is then passed on to the position controller or to anymal's built in position controllers.
