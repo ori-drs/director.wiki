@@ -30,7 +30,7 @@ There are currently three perception source types: `gridMap`, `depthImagePointCl
 
 Below is part of an existing configuration that is used to define perception sources for an anymal robot.
 
-```
+```yaml
 perceptionSources:
   gridMap:
     - name: "elevation map" # Name shown in the object model tree
