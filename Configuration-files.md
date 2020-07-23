@@ -69,3 +69,31 @@ A source can have various properties, which can be defined with the `properties`
 ## `sensors`
 
 This key is used to define the sensors that the robot has. The sensors act as a "provider" of data to the source they are attached to. When the source is constructed, the provider is uninitialised, so the director will not receive any data  to display. Once a provider is initialised (see `perceptionmeta.py`), the source will periodically request data from the provider and display it.
+
+
+```yaml
+sensors:
+  mode: "simulation"
+  camera:
+    depth:
+      - name: "head camera"
+        # The namespace of the camera of interest. Subscriptions are created to various topics within this namespace
+        # e.g. namespace/image_raw and namespace/camera_info
+        namespace: "realsense_d435_front_forward/depth"
+        # The image transport to use for this camera
+        transport: "raw"
+      - name: "ground camera"
+        namespace: "depth_camera_front/depth"
+        transport: "raw"
+    color:
+      - name: "head camera"
+        namespace: "realsense_d435_front_forward/rgb"
+        transport: "raw"
+      - name: "ground camera"
+        namespace: "depth_camera_front/rgb"
+        transport: "raw"
+  velodyne:
+    topic: "/point_cloud_filter/lidar/point_cloud_filtered"
+```
+
+There is no generic method for reading sensors - any sort of configuration can be added here and read however is necessary for the specific setup that is required. However, the `camera/color` key is a special one, since cameras defined here will be displayed in tabs on the left hand side of the director, which you can click to see their output.
