@@ -3,8 +3,7 @@
 To start director, the `director` executable is called. It takes the following arguments:
 
 * `startup`: A python file to call after the director startup has completed. It is called using python's `execFile` function. Note that it is possible to add any number of files to this argument, e.g. `--startup script1.py script2.py`, they will be executed in order passed.
-* `c`: The robot configuration. This may be unused?
-* `director-config`: This is a yaml file which is used to configure many of the components of the UI, and also the configuration of the robots it will display. See [here](https://github.com/ori-drs/director/wiki/Configuration-files#director-config) for more detail.
+* `robot-config`: This is a yaml file which can be used to configure UI components, and also the configuration of the robots to be displayed. Multiple robot configurations can be passed in order to display several robots. See [here](https://github.com/ori-drs/director/wiki/Configuration-files#director-config) for more detail.
 
 In a roslaunch file, it can be called with
 
