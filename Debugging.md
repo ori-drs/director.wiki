@@ -30,6 +30,20 @@ In order for this configuration to work correctly, you may need to source your c
 
 ## Python
 
-Trying to get to the python code through `pdb` doesn't work for some reason. The program stops but pdb cannot be seen and the commandline freezes. Might be because the python output is being redirected somewhere. There are several results with `ag pythonstdout`, not sure if these are directly related or not.
+Debugging is done with `pdb`. Include
 
-Looks like there is a flag to redirect stdout at https://github.com/MeVisLab/pythonqt/blob/642b73ee75d479c9866038e91895501348dcb4bf/src/PythonQt.h#L177. Tried changing the flag by calling `setInitializationFlags` at line 21 of main.cpp but that doesn't work because it's already been initialized so the flags can't be changed any more.
+```
+import pdb
+pdb.set_trace()
+```
+
+Somewhere in the code where you want to enter the debugger. By default the interaction with pdb will take place in the python console which can be brought up with F8 in the director window. However, if you want to debug something which happens before the initialisation is complete, you must add
+
+```
+import sys
+sys.stdin = sys.__stdin__
+```
+
+pdb will then be accessible from the terminal in which director was started.
+
+It appears not to be possible to debug with PyCharm as the built in debugger cannot attach to the process. Further investigation required.
