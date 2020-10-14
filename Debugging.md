@@ -42,6 +42,8 @@ Somewhere in the code where you want to enter the debugger. By default the inter
 ```
 import sys
 sys.stdin = sys.__stdin__
+import pdb
+pdb.set_trace()
 ```
 
 pdb will then be accessible from the terminal in which director was started.
