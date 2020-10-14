@@ -20,7 +20,7 @@ The `director` executable is compiled from `main.cpp` in `director/src/app`.
 
 - The python side of director is started by a singleshot timer at https://github.com/ori-drs/director/blob/master/src/app/ddMainWindow.cpp#L62,
 
-- which calls startup() https://github.com/ori-drs/director/blob/master/src/app/ddMainWindow.cpp#L206
+- which calls startup() https://github.com/ori-drs/director/blob/8f47e51ad0f08b934e2f458d0654a2b736d426c2/src/app/ddMainWindow.cpp#L210
 
 - which calls the executefile function of ctkAbstractPythonManager. This constructs a string which has some error handling stuff added but which essentially calls python's execfile on the file at the path provided. https://github.com/ori-drs/ctkPythonConsole/blob/master/src/ctkAbstractPythonManager.cpp#L267.
 
