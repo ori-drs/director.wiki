@@ -50,6 +50,12 @@ The `args` key can be used to send arguments to the xacro generation command. Ea
   <xacro:arg name="perfect_sensors"      default="true"/>
 ```
 
+## `colorMode`
+This key sets the default value for display of loaded robot models. Possible options are
+* `Textures` - Uses textures defined by components of the URDF
+* `Solid Color` - Uses a solid colour which can be modified in the properties
+* `URDF Colors` - Uses colours defined in the urdf configuration itself (different from the textures)
+
 ## `perceptionSources`
 
 This key defines the configuration for inputs from the robot. Various perception sources are defined in `perception.py`, and these are the only valid sources. A source represents some kind of data from the robot which can be displayed by the director.
