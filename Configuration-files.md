@@ -18,6 +18,38 @@ This must be unique, and the uniqueness is enforced when the configuration files
 --robot-config anymal.yaml anymal1 --robot-config anymal.yaml anymal2
 ```
 
+## `urdfConfig`
+Deprecated, should not be used.
+
+## `xacroConfig`
+This is used to configure the loading of a xacro file to represent the robot in director. The keys `package` and `path` are required.
+
+The `package` key is the name of the ROS package where the xacro file to be loaded can be found.
+
+The `path` key is the path to the xacro file within that package.
+
+For example, with anymal boxy the config looks like
+
+```yaml
+xacroConfig:
+  package: "anymal_boxy_description"
+  path: "urdf/anymal.urdf.xacro"
+  args:
+    simulation: "True"
+    perfect_sensors: "True"
+    fixed: "False"
+    mesh: "True"
+    material_color_rgba: "0.7 0.7 0.7 1.0"
+    lidar: "True"
+    realsense: "True"
+```
+
+The `args` key can be used to send arguments to the xacro generation command. Each of the args here is used to set an arg which in the xacro file looks something like
+
+```
+  <xacro:arg name="perfect_sensors"      default="true"/>
+```
+
 ## `perceptionSources`
 
 This key defines the configuration for inputs from the robot. Various perception sources are defined in `perception.py`, and these are the only valid sources. A source represents some kind of data from the robot which can be displayed by the director.
