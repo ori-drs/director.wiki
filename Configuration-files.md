@@ -135,3 +135,7 @@ sensors:
 ```
 
 There is no generic method for reading sensors - any sort of configuration can be added here and read however is necessary for the specific setup that is required. However, the `camera/color` key is a special one, since cameras defined here will be displayed in tabs on the left hand side of the director, which you can click to see their output.
+
+## `teleopJointGroups`
+
+This parameter is used by the robot pose GUI. At the moment this is not used by default for any of the robots, but it can be used to store specific poses of the robot and return to them.
