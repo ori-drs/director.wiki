@@ -161,3 +161,11 @@ because otherwise https://github.com/ori-drs/director/blob/master/src/python/dir
 ## `robotStateJointNames`
 
 Maybe redundant? Also used by the `RobotState` as part of the `JointController` but the drake version is the one actually used to modify the pose.
+
+## `fixedPointFile`
+
+This is a matlab or csv file which contains a joint state configuration. If the file is provided, this joint configuration will be set as the initial configuration in director on startup.
+
+If using a matlab file, the variable name must be `xstar`. The number of rows in the matlab matrix must be equal to the number of joints in the robot model.
+
+If any data is received from the state estimator the pose is overridden.
