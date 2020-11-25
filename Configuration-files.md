@@ -139,3 +139,25 @@ There is no generic method for reading sensors - any sort of configuration can b
 ## `teleopJointGroups`
 
 This parameter is used by the robot pose GUI. At the moment this is not used by default for any of the robots, but it can be used to store specific poses of the robot and return to them.
+
+## `drakeJointNames`
+
+This parameter should contain a list of joint names used by the robot. These should correspond to the names of joints present in the `RobotState` message received by the `JointControlInterface`. These names are used by the `JointController` to reference parts of the robot model and adjust the position of the joints and base to reflect the state of the robot.
+
+The first 6 values of this parameter should be
+
+```yaml
+drakeJointNames:
+  - "base_x"
+  - "base_y"
+  - "base_z"
+  - "base_roll"
+  - "base_pitch"
+  - "base_yaw"
+```
+
+because otherwise https://github.com/ori-drs/director/blob/master/src/python/director/robotstate.py#L104 will not work as expected.
+
+## `robotStateJointNames`
+
+Maybe redundant? Also used by the `RobotState` as part of the `JointController` but the drake version is the one actually used to modify the pose.
