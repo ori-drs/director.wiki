@@ -181,3 +181,7 @@ The name of the base frame of the robot. This is used by various parts of direct
 This is the name of the frame of the robot which represents the main visual perspective of the robot. It is used by segmentationroutines (rarely used), and to reset the camera view to the robot's head.
 
 **This parameter should be renamed to make it more obvious that it refers to camera position**
+
+## `*FootLink`, `*HandLink`
+
+Name of the frames for feet/hands (or front feet in the case of quadruped). These are used to compute values used when sending goals to the robot.
