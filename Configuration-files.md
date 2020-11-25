@@ -169,3 +169,15 @@ This is a matlab or csv file which contains a joint state configuration. If the 
 If using a matlab file, the variable name must be `xstar`. The number of rows in the matlab matrix must be equal to the number of joints in the robot model.
 
 If any data is received from the state estimator the pose is overridden.
+
+## `pelvisLink`
+
+The name of the base frame of the robot. This is used by various parts of director when accessing the "base" link of the robot. Used when moving the view camera and determining the robot's position in order to send motion goals.
+
+**This parameter should be renamed to `baseLink` or something similar to move it away from the quadruped/walking robot specific terminology.**
+
+## `headLink`
+
+This is the name of the frame of the robot which represents the main visual perspective of the robot. It is used by segmentationroutines (rarely used), and to reset the camera view to the robot's head.
+
+**This parameter should be renamed to make it more obvious that it refers to camera position**
